@@ -10,39 +10,31 @@ import nature from'../assets/nature.jpg';
 
 const slideData = [
 	{
-		title: 'Your Bike, Our Care – Anytime, Anywhere',
-		content: 'Quick bike repairs, regular servicing, and emergency mechanic support – all just a tap away.',
-		button: 'Book a Mechanic Now',
-		background: require('../assets/Landpage.jpg'),
+		title: 'Dive Into the World of Aquatic Wonders',
+		content: 'Discover the beauty of the underwater world like never before. From vibrant coral reefs to exotic marine life, our aquarium platform brings the ocean closer to you — anytime, anywhere.',
+		button: 'Explore Now',
+		// background: require('../assets/Landpage.jpg'),
 	},
 	{
-		title: 'How It Works (3 Steps)',
+		title: 'Explore, Learn & Experience',
 		content: [
-			'Request Help – Select repair, service, or emergency support.',
-			'Get Matched – We connect you to the nearest verified mechanic.',
-			'Ride On – Get back on the road with peace of mind.',
+			'Interactive exhibits, detailed species information, and real-time updates — all designed to give you a unique journey through the aquatic ecosystem. Whether you’re a student, researcher, or ocean lover, there’s something here for you.',
 		],
-		background: require('../assets/mt.jpg'),
+		// background: require('../assets/mt.jpg'),
 	},
 	{
-		title: 'Key Features / Benefits',
+		title: 'Join Our Aquatic Community',
 		content: [
-			'✅ 24/7 Emergency Support – Stuck on the road? We’ll send help fast.',
-			'✅ Location-Based Matching – Find the closest mechanic instantly.',
-			'✅ Trusted Mechanics – Verified professionals for quality service.',
-			'✅ On-the-Go Booking – Book regular maintenance anytime.',
-			'✅ Affordable Pricing – Transparent and fair charges.',
+			'Connect with fellow ocean enthusiasts, share your experiences, and be part of a growing community dedicated to preserving marine life. Participate in discussions, events, and conservation activities.'
 		],
-		background: require('../assets/honda.jpg'),
+		// background: require('../assets/honda.jpg'),
 	},
 	{
-		title: 'Why Choose Us?',
+		title: 'Start Your Journey Today',
 		content: [
-			'No more waiting or searching for help.',
-			'Reliable service when you need it most.',
-			'Built for bikers, by bikers.',
+			'Sign up now and unlock a world of marine exploration. Stay updated with upcoming exhibits, exclusive content, and opportunities to support ocean conservation. Your adventure under the sea begins here!',
 		],
-		background: require('../assets/yezdi.jpg'),
+		// background: require('../assets/yezdi.jpg'),
 	},
 ];
 

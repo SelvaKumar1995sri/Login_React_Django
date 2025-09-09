@@ -80,7 +80,7 @@ WSGI_APPLICATION = 'Loginapp.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'login_project',
+        'NAME': 'aquatech_project',
         'USER': 'root',
         'PASSWORD': 'selva',
         'HOST': 'localhost',
