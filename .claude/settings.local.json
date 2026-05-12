@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"D:\\\\Version_6.36\\\\selva\\\\Login_signin_project\\\\login-signup-ui\\\\src\\\\components\" -File -Recurse)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Copy-Item \"C:\\\\Users\\\\1967\\\\.claude\\\\image-cache\\\\ccd56fa8-8db3-42ee-8a50-2ed3860f1295\\\\7.png\" \"D:\\\\Version_6.36\\\\selva\\\\Login_signin_project\\\\login-signup-ui\\\\public\\\\witch-loading.png\" -Force)",
+      "Bash(Write-Output \"Copied\")",
+      "PowerShell(Get-Item *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(python --version 2>&1; python3 --version 2>&1)",
+      "PowerShell(python -c \"from PIL import Image; print\\('PIL ok'\\)\" 2>&1)"
+    ]
+  }
+}

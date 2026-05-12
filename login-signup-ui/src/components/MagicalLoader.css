@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   MAGICAL LOADER — Popup (Light Fantasy, 5-second spell cycle)
+   MAGICAL LOADER — Night Sky with Flying Witch
    ═══════════════════════════════════════════════════════════ */
 
 /* ── Backdrop ────────────────────────────────────────────── */
@@ -11,10 +11,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(28, 8, 65, 0.50);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: mlOverlayIn 0.35s ease-out forwards;
+  background: rgba(2, 0, 14, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: mlOverlayIn 0.4s ease-out forwards;
   padding: 16px;
 }
 
@@ -27,15 +27,15 @@
 
 .ml-popup {
   position: relative;
-  background: linear-gradient(160deg, #fdfcff 0%, #f0ebff 55%, #fefcff 100%);
-  border: 1.5px solid rgba(139, 92, 246, 0.2);
+  background: linear-gradient(160deg, #0E0628 0%, #160940 55%, #0A0320 100%);
+  border: 1.5px solid rgba(120, 70, 220, 0.35);
   border-radius: 28px;
-  padding: 32px 38px 28px;
-  width: min(430px, 94vw);
+  padding: 22px 28px 20px;
+  width: min(420px, 94vw);
   box-shadow:
-    0 24px 60px rgba(109, 40, 217, 0.2),
-    0 8px 28px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 0 80px rgba(90, 30, 200, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(160, 120, 255, 0.18);
   animation: mlPopupIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   overflow: hidden;
 }
@@ -44,8 +44,8 @@
 .ml-popup-topbar {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #7C3AED, #A78BFA, #FBBF24, #A78BFA, #7C3AED);
+  height: 3px;
+  background: linear-gradient(90deg, #4C1D95, #7C3AED, #A78BFA, #FBBF24, #A78BFA, #7C3AED, #4C1D95);
   background-size: 250% 100%;
   animation: mlBarShimmer 2.4s linear infinite;
   border-radius: 28px 28px 0 0;
@@ -55,38 +55,194 @@
 
 .ml-popup-header {
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   position: relative;
   z-index: 2;
 }
 
 .ml-popup-title {
   font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
-  color: #2D1B69;
+  color: #EDE9FE;
   letter-spacing: 2px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
+  text-shadow: 0 0 22px rgba(167, 139, 250, 0.75);
 }
 
 .ml-popup-subtitle {
   font-family: 'Crimson Pro', Georgia, serif;
-  font-size: 13px;
-  color: #7C3AED;
+  font-size: 12px;
+  color: rgba(196, 181, 253, 0.65);
   font-style: italic;
   letter-spacing: 0.4px;
 }
 
-/* ── Lottie animation stage ──────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   NIGHT SKY SCENE
+   ══════════════════════════════════════════════════════════ */
 
-.ml-lottie-stage {
+.ml-scene {
+  position: relative;
   width: 100%;
   height: 240px;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* Deep realistic night sky — lighter at horizon, darker at zenith */
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 18%, rgba(253, 230, 138, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg,
+      #010610 0%,
+      #030B1E 20%,
+      #05102A 45%,
+      #090E30 70%,
+      #100B35 100%);
+  border-radius: 18px;
   overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid rgba(80, 40, 160, 0.28);
+}
+
+/* ── Stars ───────────────────────────────────────────────── */
+
+.ml-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: mlStarTwinkle var(--dur, 2s) ease-in-out var(--del, 0s) infinite;
+}
+
+/* Larger stars get a soft cross-glow */
+.ml-star-big {
+  box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.6);
+}
+
+/* ── Moon ────────────────────────────────────────────────── */
+
+.ml-moon {
+  position: absolute;
+  top: 9%;
+  right: 13%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  /* Realistic moon: slightly off-white with warm glow on edges */
+  background:
+    radial-gradient(circle at 38% 34%,
+      #FFFDF5 0%,
+      #FEF3C7 28%,
+      #FDE68A 58%,
+      #F59E0B 82%,
+      #D97706 100%);
+  box-shadow:
+    0 0  18px rgba(254, 243, 199, 0.75),
+    0 0  45px rgba(245, 158,  11, 0.45),
+    0 0  90px rgba(217, 119,   6, 0.22),
+    0 0 140px rgba(180,  90,   0, 0.10);
+  animation: mlMoonGlow 5s ease-in-out infinite;
+  z-index: 3;
+}
+
+.ml-moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(140, 90, 0, 0.26);
+}
+
+.ml-crater-a { width: 14px; height: 12px; top: 20%; left: 20%; }
+.ml-crater-b { width:  8px; height:  7px; top: 56%; left: 60%; }
+.ml-crater-c { width:  5px; height:  5px; top: 36%; left: 64%; background: rgba(140, 90, 0, 0.18); }
+
+/* ── Night clouds ────────────────────────────────────────── */
+
+.ml-cloud {
+  position: absolute;
+  bottom: 0;
+  border-radius: 60px;
+  /* Deep indigo cloud — visible against night sky but not bright */
+  background: linear-gradient(to top, rgba(30, 15, 80, 0.55), rgba(20, 8, 55, 0.20));
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ml-cloud-1 {
+  left: -6%;
+  width: 52%;
+  height: 38px;
+  animation: mlCloudDrift 11s ease-in-out infinite alternate;
+}
+
+.ml-cloud-2 {
+  right: -8%;
+  width: 48%;
+  height: 30px;
+  bottom: 4px;
+  animation: mlCloudDrift 14s ease-in-out infinite alternate-reverse;
+}
+
+.ml-cloud-3 {
+  left: 18%;
+  width: 38%;
+  height: 22px;
+  bottom: 2px;
+  opacity: 0.6;
+  animation: mlCloudDrift 8s ease-in-out infinite alternate;
+  animation-delay: 3s;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FLYING WITCH — three independent animation layers
+   ══════════════════════════════════════════════════════════
+
+   Layer 1 (.ml-witch-travel)   horizontal flight across sky
+   Layer 2 (.ml-witch-undulate) smooth altitude wave
+   Layer 3 (.ml-witch-sway)     wind-resistance flutter for
+                                 hair + broom bristle shake
+   ══════════════════════════════════════════════════════════ */
+
+/* Layer 1 — linear horizontal travel */
+.ml-witch-travel {
+  position: absolute;
+  top: 12%;
+  z-index: 6;
+  animation: mlWitchTravel 9s linear infinite;
+}
+
+/* Layer 2 — gentle altitude sine wave */
+.ml-witch-undulate {
+  animation: mlWitchUndulate 3.8s ease-in-out infinite;
+}
+
+/* Layer 3 — wind flutter (hair & broom bristles shake) */
+.ml-witch-sway {
+  position: relative;
+  /* width matches the transparent PNG aspect ratio: 724 / 750 × 200 ≈ 193 */
+  width: 193px;
+  height: 200px;
+  animation: mlWitchSway 1.4s ease-in-out infinite;
+}
+
+/* Transparent witch PNG — no clip-path needed, background already removed */
+.ml-witch-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 193px;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+  /* Warm glow so she stands out against dark night sky */
+  filter:
+    drop-shadow(0 0 8px rgba(251, 191, 36, 0.5))
+    drop-shadow(0 4px 16px rgba(80, 20, 160, 0.55));
+}
+
+/* ── Broom spark trail ───────────────────────────────────── */
+
+.ml-broom-spark {
+  position: absolute;
+  border-radius: 50%;
+  /* opacity fades in/out; position is set via inline style */
+  animation: mlSparkFlicker var(--dur, 0.38s) ease-out var(--del, 0s) infinite;
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
@@ -102,21 +258,21 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .ml-loading-word {
   font-family: 'Cinzel', Georgia, serif;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
-  color: #2D1B69;
+  color: #C4B5FD;
   letter-spacing: 3.5px;
   text-transform: uppercase;
 }
 
 .ml-dot {
   display: inline-block;
-  width: 7px; height: 7px;
+  width: 6px; height: 6px;
   border-radius: 50%;
   background: #7C3AED;
   animation: mlDotBounce 1.2s ease-in-out infinite;
@@ -127,21 +283,20 @@
 /* Progress */
 .ml-progress-wrap {
   width: 100%;
-  height: 8px;
-  background: rgba(139, 92, 246, 0.1);
+  height: 7px;
+  background: rgba(120, 60, 240, 0.14);
   border-radius: 4px;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .ml-progress-fill {
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, #7C3AED 0%, #A78BFA 55%, #FBBF24 100%);
+  background: linear-gradient(90deg, #4C1D95 0%, #7C3AED 45%, #A78BFA 75%, #FBBF24 100%);
   background-size: 200% 100%;
   animation: mlBarShimmer 2s linear infinite;
-  transition: width 0.35s ease-out;
-  min-width: 0%;
+  transition: width 0.3s ease-out;
 }
 
 .ml-progress-row {
@@ -149,27 +304,29 @@
   align-items: center;
   justify-content: space-between;
   font-family: 'Cinzel', serif;
-  font-size: 10px;
-  color: rgba(109, 40, 217, 0.55);
+  font-size: 9px;
+  color: rgba(167, 139, 250, 0.5);
   letter-spacing: 1.5px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ml-rune-bar {
   text-align: center;
-  color: rgba(139, 92, 246, 0.25);
-  font-size: 14px;
+  color: rgba(139, 92, 246, 0.32);
+  font-size: 13px;
   letter-spacing: 5px;
   animation: mlRuneBarPulse 4s ease-in-out infinite;
 }
 
-/* ── Common keyframes ────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   KEYFRAMES
+   ══════════════════════════════════════════════════════════ */
 
 @keyframes mlOverlayIn  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mlOverlayOut { from { opacity: 1; } to { opacity: 0; } }
 
 @keyframes mlPopupIn {
-  from { transform: scale(0.82) translateY(28px); opacity: 0; }
+  from { transform: scale(0.84) translateY(26px); opacity: 0; }
   to   { transform: scale(1)    translateY(0);    opacity: 1; }
 }
 
@@ -180,18 +337,86 @@
 
 @keyframes mlDotBounce {
   0%, 100% { transform: translateY(0);    opacity: 0.4; }
-  50%       { transform: translateY(-5px); opacity: 1;   }
+  50%       { transform: translateY(-4px); opacity: 1;   }
 }
 
+/* Stars — realistic slow twinkle */
+@keyframes mlStarTwinkle {
+  0%, 100% { opacity: 0.06; transform: scale(0.75); }
+  45%       { opacity: 0.90; transform: scale(1.25); }
+  55%       { opacity: 0.80; transform: scale(1.10); }
+}
+
+/* Moon breathing glow */
+@keyframes mlMoonGlow {
+  0%, 100% {
+    box-shadow:
+      0 0  18px rgba(254, 243, 199, 0.75),
+      0 0  45px rgba(245, 158,  11, 0.45),
+      0 0  90px rgba(217, 119,   6, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 0  28px rgba(254, 243, 199, 0.95),
+      0 0  65px rgba(245, 158,  11, 0.60),
+      0 0 120px rgba(217, 119,   6, 0.35);
+  }
+}
+
+/* Cloud gentle lateral drift */
+@keyframes mlCloudDrift {
+  from { transform: translateX(0);   }
+  to   { transform: translateX(9%);  }
+}
+
+/* ── Witch motion keyframes ──────────────────────────────── */
+
+/* Horizontal travel: off-screen left → off-screen right, linear */
+@keyframes mlWitchTravel {
+  from { transform: translateX(-210px); }
+  to   { transform: translateX(600px);  }
+}
+
+/* Altitude undulation — smooth sine-like path, no snapping */
+@keyframes mlWitchUndulate {
+  0%   { transform: translateY(  0px); }
+  18%  { transform: translateY( -9px); }
+  40%  { transform: translateY(-13px); }
+  62%  { transform: translateY( -5px); }
+  80%  { transform: translateY(-10px); }
+  100% { transform: translateY(  0px); }
+}
+
+/* Wind flutter — simulates hair & broom bristles reacting to airflow.
+   Forward lean (negative rotate) oscillates slightly as gusts vary. */
+@keyframes mlWitchSway {
+  0%   { transform: rotate(-2.5deg) skewX(-1deg);   }
+  25%  { transform: rotate(-4.0deg) skewX(-2.5deg); }
+  55%  { transform: rotate(-2.0deg) skewX(-0.5deg); }
+  75%  { transform: rotate(-3.5deg) skewX(-2.0deg); }
+  100% { transform: rotate(-2.5deg) skewX(-1deg);   }
+}
+
+/* Broom sparks — fade in strong, flicker, fade out */
+@keyframes mlSparkFlicker {
+  0%   { opacity: 0.95; transform: scale(1.0);  }
+  30%  { opacity: 0.70; transform: scale(0.85); }
+  65%  { opacity: 0.45; transform: scale(0.60); }
+  100% { opacity: 0;    transform: scale(0.20); }
+}
+
+/* Footer rune bar */
 @keyframes mlRuneBarPulse {
-  0%, 100% { opacity: 0.18; letter-spacing: 5px; }
-  50%       { opacity: 0.45; letter-spacing: 6px; }
+  0%, 100% { opacity: 0.22; letter-spacing: 5px; }
+  50%       { opacity: 0.52; letter-spacing: 6px; }
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .ml-popup       { padding: 24px 20px 20px; }
-  .ml-popup-title { font-size: 14px; }
-  .ml-stage       { height: 185px; }
+  .ml-popup       { padding: 18px 16px 16px; }
+  .ml-popup-title { font-size: 13px; }
+  .ml-scene       { height: 195px; }
+  .ml-witch-sway  { width: 158px; height: 164px; }
+  .ml-witch-img   { width: 158px; height: 164px; }
 }
