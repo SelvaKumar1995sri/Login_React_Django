@@ -77,116 +77,16 @@
   letter-spacing: 0.4px;
 }
 
-/* ── Stage ───────────────────────────────────────────────── */
+/* ── Lottie animation stage ──────────────────────────────── */
 
-.ml-stage {
-  position: relative;
-  height: 215px;
-  margin-bottom: 22px;
-  overflow: visible;
-}
-
-/* Soft spotlight on ground */
-.ml-stage-glow {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 180px;
-  height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(167, 139, 250, 0.22) 0%, transparent 70%);
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── Witch Hat ───────────────────────────────────────────── */
-
-.ml-hat-wrap {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  transform-origin: bottom center;
-  animation: hatCycle 5s ease-in-out infinite;
-  filter: drop-shadow(0 10px 18px rgba(109, 40, 217, 0.25));
-}
-
-.ml-hat-shadow {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  width: 96px;
-  height: 14px;
-  border-radius: 50%;
-  background: rgba(109, 40, 217, 0.14);
-  filter: blur(7px);
-  z-index: 2;
-  animation: shadowCycle 5s ease-in-out infinite;
-}
-
-/* ── Magic Wand ─────────────────────────────────────────── */
-
-.ml-wand-wrap {
-  position: absolute;
-  top: 24px;
-  right: 16px;
-  z-index: 6;
-  animation: wandCycle 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  transform-origin: 50% 50%;
-  filter: drop-shadow(0 4px 10px rgba(61, 28, 12, 0.4));
-}
-
-/* Tip glow element (overlaid on SVG tip position) */
-.ml-wand-tip-glow {
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #FBBF24 30%, #A78BFA 60%, transparent 85%);
-  filter: blur(3px);
-  transform: translate(-5px, 5px);
-  animation: tipGlowCycle 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* ── Stars burst from hat ────────────────────────────────── */
-
-.ml-star-field {
-  position: absolute;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  pointer-events: none;
-}
-
-.ml-burst-star {
-  position: absolute;
-  top: 0; left: 0;
-  font-size: var(--fs, 13px);
-  line-height: 1;
-  animation: starCycle 5s ease-out var(--sd, 0s) infinite;
-  transform-origin: center;
-  pointer-events: none;
-}
-
-/* ── Spell sparks (wand tip → hat) ──────────────────────── */
-
-.ml-sparks {
-  position: absolute;
-  top: 24px; right: 80px;
-  z-index: 7;
-  pointer-events: none;
-}
-
-.ml-spark {
-  position: absolute;
-  top: 0; left: 0;
-  border-radius: 50%;
-  animation: sparkCycle 5s ease-out var(--spd, 0s) infinite;
+.ml-lottie-stage {
+  width: 100%;
+  height: 240px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
@@ -261,79 +161,6 @@
   font-size: 14px;
   letter-spacing: 5px;
   animation: mlRuneBarPulse 4s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   SYNCHRONIZED 5-SECOND SPELL CYCLE KEYFRAMES
-   Timeline:
-     0  –  28% (0–1.4s) : wand slides in from left
-    28% –  58% (1.4–2.9s): wand rotates 360°  ← spell charges
-    58% –  82% (2.9–4.1s): SPELL ACTIVE: hat lifts, stars burst, sparks fly
-    82% – 100% (4.1–5.0s): reset (hat down, wand fades)
-   ═══════════════════════════════════════════════════════════ */
-
-/* Wand enters from left, arrives right, rotates, holds, exits */
-@keyframes wandCycle {
-  0%   { transform: translateX(-380px) rotate(0deg);   opacity: 0; }
-  5%   { opacity: 1; }
-  28%  { transform: translateX(0px)    rotate(0deg);   opacity: 1; }
-  58%  { transform: translateX(0px)    rotate(360deg); opacity: 1; }
-  82%  { transform: translateX(0px)    rotate(360deg); opacity: 1; }
-  92%  { transform: translateX(0px)    rotate(360deg); opacity: 0; }
-  100% { transform: translateX(-380px) rotate(360deg); opacity: 0; }
-}
-
-/* Hat: idle → anticipation bob → LIFT when spell hits → land */
-@keyframes hatCycle {
-  0%,  24% { transform: translateX(-50%) translateY(0px)   rotate(0deg);  }
-  30%       { transform: translateX(-50%) translateY(-4px)  rotate(-2deg); }
-  36%       { transform: translateX(-50%) translateY(1px)   rotate(1deg);  }
-  50%       { transform: translateX(-50%) translateY(-3px)  rotate(-1deg); }
-  60%       { transform: translateX(-50%) translateY(-10px) rotate(-5deg); }
-  68%       { transform: translateX(-50%) translateY(-38px) rotate(12deg); }
-  74%       { transform: translateX(-50%) translateY(-45px) rotate(-8deg); }
-  80%       { transform: translateX(-50%) translateY(-32px) rotate(6deg);  }
-  88%       { transform: translateX(-50%) translateY(-10px) rotate(-3deg); }
-  95%       { transform: translateX(-50%) translateY(-2px)  rotate(1deg);  }
-  100%      { transform: translateX(-50%) translateY(0px)   rotate(0deg);  }
-}
-
-/* Shadow shrinks when hat lifts */
-@keyframes shadowCycle {
-  0%,  24% { transform: translateX(-50%) scaleX(1);    opacity: 0.45; }
-  30%       { transform: translateX(-50%) scaleX(1.05); opacity: 0.5;  }
-  60%       { transform: translateX(-50%) scaleX(0.85); opacity: 0.4;  }
-  72%       { transform: translateX(-50%) scaleX(0.48); opacity: 0.18; }
-  82%       { transform: translateX(-50%) scaleX(0.65); opacity: 0.28; }
-  95%       { transform: translateX(-50%) scaleX(0.95); opacity: 0.42; }
-  100%      { transform: translateX(-50%) scaleX(1);    opacity: 0.45; }
-}
-
-/* Stars: invisible before 58%, burst and scatter 58–84% */
-@keyframes starCycle {
-  0%,  56% { transform: translate(0,0) scale(0) rotate(0deg); opacity: 0; }
-  62%       { transform: translate(calc(var(--sx)*0.3), calc(var(--sy)*0.3)) scale(1)   rotate(0deg);        opacity: 1;    }
-  72%       { transform: translate(var(--sx), var(--sy)) scale(0.9) rotate(var(--sr));  opacity: 0.85; }
-  80%       { transform: translate(calc(var(--sx)*1.5), calc(var(--sy)*1.5)) scale(0.4) rotate(var(--sr)); opacity: 0.3;  }
-  84%       { opacity: 0; }
-  100%      { transform: translate(calc(var(--sx)*1.5), calc(var(--sy)*1.5)) scale(0); opacity: 0; }
-}
-
-/* Sparks: fly from wand tip → hat 57–80% */
-@keyframes sparkCycle {
-  0%,  55% { transform: translate(0, 0)                               scale(1);   opacity: 0; }
-  58%       { transform: translate(0, 0)                               scale(1);   opacity: 1; }
-  78%       { transform: translate(var(--fx, -100px), var(--fy, 120px)) scale(0.1); opacity: 0; }
-  100%      { transform: translate(var(--fx, -100px), var(--fy, 120px)) scale(0);   opacity: 0; }
-}
-
-/* Wand tip glow: lights up during spell 58–82% */
-@keyframes tipGlowCycle {
-  0%,  55% { opacity: 0;   transform: translate(-5px, 5px) scale(0.5); }
-  60%       { opacity: 1;   transform: translate(-5px, 5px) scale(1.8); }
-  70%       { opacity: 0.8; transform: translate(-5px, 5px) scale(1.2); }
-  82%       { opacity: 0;   transform: translate(-5px, 5px) scale(0.5); }
-  100%      { opacity: 0; }
 }
 
 /* ── Common keyframes ────────────────────────────────────── */
